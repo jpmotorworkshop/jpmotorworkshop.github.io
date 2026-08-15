@@ -48,7 +48,7 @@
 
   // Scroll reveal for docket sections
   var revealTargets = document.querySelectorAll(
-    ".services .section-inner, .gallery .section-inner, .about-copy, .about-photo, .location-copy, .location-map"
+    ".services .section-inner, .gallery .section-inner, .about-copy, .about-photo, .review-card, .review-cta, .location-copy, .location-map"
   );
   revealTargets.forEach(function (el) { el.setAttribute("data-reveal", ""); });
 
