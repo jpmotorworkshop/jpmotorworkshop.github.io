@@ -7,6 +7,30 @@
   var yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
+  // Hero video: some mobile browsers (iOS Low Power Mode, Android data saver)
+  // block autoplay even with muted+playsinline set, leaving only the poster.
+  // The native "autoplay" attribute already attempts playback on its own; we
+  // just observe whether it actually succeeded and offer a tap-to-play
+  // fallback if it didn't, rather than racing it with our own play() call.
+  var heroVideo = document.querySelector(".hero-video");
+  var heroPlayBtn = document.getElementById("heroPlayBtn");
+  if (heroVideo && heroPlayBtn) {
+    heroVideo.addEventListener("playing", function () {
+      heroPlayBtn.hidden = true;
+    });
+    window.setTimeout(function () {
+      if (heroVideo.paused) heroPlayBtn.hidden = false;
+    }, 1500);
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden && heroVideo.paused) {
+        heroVideo.play().catch(function () {});
+      }
+    });
+    heroPlayBtn.addEventListener("click", function () {
+      heroVideo.play().catch(function () {});
+    });
+  }
+
   // Mobile nav toggle
   var navToggle = document.getElementById("navToggle");
   var siteNav = document.getElementById("siteNav");

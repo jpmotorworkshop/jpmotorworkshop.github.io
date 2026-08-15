@@ -233,6 +233,28 @@ h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: 800; line
 }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
 
+.hero-play-btn {
+  position: absolute;
+  left: clamp(20px, 5vw, 56px);
+  bottom: 16px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--chalk);
+  background: rgba(20, 40, 31, 0.55);
+  border: 1px solid rgba(251, 248, 240, 0.4);
+  padding: 8px 14px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+.hero-play-btn[hidden] { display: none; }
+.hero-play-btn:hover { background: rgba(20, 40, 31, 0.78); }
+
 .hero-video-caption {
   position: absolute;
   bottom: 16px;
